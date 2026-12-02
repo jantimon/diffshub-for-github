@@ -72,13 +72,11 @@ your pull requests ──► merged to main, each with a changeset
 
 The **chore: release** pull request exists whenever unreleased changesets wait
 on `main`. Read its `CHANGELOG.md` section, since users will see it, and edit
-the wording there if you want. Then merge it.
+the wording there if you want.
 
-It shows no checks: the bot opens it with Actions' built-in token, and GitHub
-runs no workflows for that token. As a repository admin you can merge past the
-ruleset. The pull request only changes the version, the changelog and the
-changeset files, and each change it collects passed its checks on its own pull
-request.
+The bot opens it with Actions' built-in token, so GitHub holds its checks until
+you approve them: click **Approve workflows to run** on the pull request. Once
+they pass, merge it, or turn on auto-merge first.
 
 ## When a store upload fails
 
@@ -105,8 +103,12 @@ The store credentials are secrets in the `stores` environment, which only
 | Secret | Comes from | To replace it |
 | --- | --- | --- |
 | `CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL`, `CHROME_SERVICE_ACCOUNT_PRIVATE_KEY` | a JSON key of the Google Cloud service account | add a new JSON key, update both secrets, delete the old key |
-| `CHROME_UPLOAD_SIGNING_KEY` | the private key whose public half Chrome holds for verified uploads | only Chrome Web Store support can reset it, so keep an offline copy |
 | `FIREFOX_JWT_ISSUER`, `FIREFOX_JWT_SECRET` | [AMO API keys](https://addons.mozilla.org/developers/addon/api/key/) | generate new ones there |
+
+Chrome's verified uploads are off. To turn them on, give the item a public key
+on the Chrome dashboard and add its private key as `CHROME_UPLOAD_SIGNING_KEY`;
+uploads are then signed. Only Chrome Web Store support can reset that key, so
+keep an offline copy.
 
 The store jobs only run while the repository variable `STORES_ENABLED` is
 `true`. Every action in the workflows is pinned to a commit, and Dependabot

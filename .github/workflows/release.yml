@@ -39,10 +39,8 @@ jobs:
       - id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          # GitHub runs no workflow for a pull request this token opens, so the
-          # release pull request shows no checks. It only changes the version,
-          # the changelog and the changesets, and the maintainer merges it past
-          # the ruleset
+          # GitHub holds the checks of a pull request this token opens until a
+          # maintainer approves the workflow run on it
           github-token: ${{ github.token }}
           version-script: pnpm release:version
           publish-script: pnpm release:tag
